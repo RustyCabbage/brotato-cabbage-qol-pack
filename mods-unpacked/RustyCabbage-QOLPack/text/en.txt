@@ -1,0 +1,391 @@
+# Brotato QOL Pack: the text the pack shows in game, one line each.
+#
+# To change a wording: find the line (Ctrl+F the words seen in game), change
+# the text after " = ", keep the name before it, save, then rebuild (Play.bat).
+# - %s, %d, %+d, %.1f stand for numbers or names the game fills in, in order:
+#   keep every one of them, in the same order. %% shows a single %.
+# - Text in quotes keeps a space at its start or end; the quotes do not show.
+# - \n starts a new line. [color=#rrggbb] ... [/color] colours the text.
+# - A name ending in _one is the text for exactly 1 (run / runs): keep both.
+# - The game font has no multiplication sign or greater-or-equal sign: use x.
+# The Options tab: tab names are here ([settings_tab]); each switch's name and
+# description are in manifest.json ("title", "description").
+
+
+[shared]
+lost = %s lost: %s
+tumor_grew = Tumor grew: %s
+tumor_gained = Tumor gained: %s
+from = " (from %s"
+dps = DPS
+ehp = EHP
+hps = HP/s
+# The "+N more" line under a wave counter, and a co-op player's mark.
+more = +%d more
+player_mark = P%d
+
+# Real attack cooldown
+[weapon_attack_speed]
+seconds = %ss
+
+# Weapon DPS
+[weapon_dps]
+burn = " burn)"
+
+# Turret DPS
+[structure_dps]
+burn = " burn)"
+
+# Item DPS
+[item_dps]
+burn = " burn)"
+near_you_or_pets = near you or pets
+
+# Bonus XP
+[xp_bonus]
+bonus_xp = Bonus XP: %s
+
+# Stats gained by stat
+[candy_bag_stats]
+wave = Wave %d: %s
+not_recorded = not recorded
+this_run = "This run: %s"
+
+# Character per-wave totals
+[character_wave_stats]
+this_run = This run: %s%s
+
+# Weapon accuracy
+[weapon_accuracy]
+accuracy = Accuracy
+
+# Attack speed breakpoint
+[cooldown_breakpoints]
+next_at = next at +
+soft_capped = soft-capped
+no_gain = no gain
+
+# Area of effect size
+[aoe_size]
+puddle_standard_explosion = " puddle, standard explosion"
+
+# Tree spawn rate
+[tree_spawn_rate]
+now = ", now %s"
+trees = Trees
+per_min = /min
+
+# Gray out useless stats
+[gray_useless_stats]
+scaling = " (scaling)"
+more = " more"
+
+# Clash warnings
+[clash_warning]
+clash = Clash:
+
+# Base price
+[base_price]
+base = Base (%s
+
+# Reroll rarity odds
+[reroll_odds]
+odds_per_upgrade = Odds per upgrade
+level_luck = Level %d, luck %d
+odds_per_item = Odds per item
+luck = %s, luck %d
+tier_from_items = %+d tier from items
+weapons_only = Weapons: %s only
+weapons_to_only = Weapons: %s to %s only
+wave = wave %d
+
+# Mechanize choice stats
+[meca_choice_stats]
+max = ", max %s"
+
+# Income item payback
+[income_payback]
+no_shop_after_wave = , no shop after Wave %d
+by_wave = " by Wave %d"
+beats_recycling_wave = beats recycling: Wave %d
+never_beats_recycling = never beats recycling
+payback_wave = payback: Wave %d
+no_payback = no payback
+kept = " (%s kept)"
+saved_by_wave = " saved by Wave %d"
+free_reroll_shop = " (%d free rerolls/shop)"
+free_reroll_shop_one = " (%d free reroll/shop)"
+payback_spent = "Payback: %s spent"
+beats_recycling_spent = "Beats recycling: %s spent"
+
+# Upgrades
+[combine_preview]
+upgrades = Upgrades
+upgrades_2 = Upgrades (%s)
+
+# XP in shop
+[shop_xp]
+level_xp = Level %d: %s/%s XP
+
+# Harder wave warning
+[harder_wave_warning]
+enemy_group = +%d enemy groups
+enemy_group_one = +%d enemy group
+elite_stealing = +%d elites (stealing)
+elite_stealing_one = +%d elite (stealing)
+enemy_group_stolen_items = +%d enemy groups (stolen items)
+enemy_group_stolen_items_one = +%d enemy group (stolen items)
+wave_harder = Wave %d harder:
+player = Player %d
+enemy_damage = Enemy damage +%d%%
+enemy_hp = Enemy HP +%d%%
+enemy_speed = Enemy speed +%d%%
+
+# Item reminders
+[item_reminders]
+or = " or "
+wave_start_0_pays = Wave %d start: +0 (pays until Wave %d)
+wave_start_materials = Wave %d start: +%s materials
+pct_of_held = %d%% of %s held
+wave_start_materials_2 = Wave %d start: -%s materials
+pct_of_held_spend = %d%% of %s held. Spend first.
+no_heal_between_waves = no heal between waves
+wave_start_hp = Wave %d start: %s/%s HP
+hp_s = -%s HP/s
+0_hp_in_s = 0 HP in ~%d s unhealed
+hp = %s HP
+
+# Light radius
+[fog_reminder]
+wave_has_fog_light = Wave %d has fog, light %s
+next_wave_light = Next wave light: %s
+weapon_burned_no_loss = Weapon burned: no loss
+burn_another = Burn another: %s+
+next_wave_fog_visibility = Next wave: Fog visibility %d
+burn_a_weapon_to = Burn a weapon to skip: %s+
+wave_1_light_pct = Wave 1 light: %s (%d%% of normal)
+fog_visibility_per_wave = Fog visibility per wave: -%s → -%d, burn a weapon to skip one
+no_burns_no_light = No burns: no light from Wave %d
+light_pct_of_normal = Light: %s (%d%% of normal)
+next_wave_fog_visibility_2 = Next wave: Fog visibility %d (burn a weapon to skip)
+
+# Projectile waves
+[projectile_reminder]
+wave_projectile_wave = Wave %d: projectile wave
+
+# Damage
+[wave_damage_counter]
+structures = Structures: %s
+charmed = Charmed: %s
+amp_bonus = Amp bonus: %s
+overkill = Overkill: %s (%d%%)
+this_run = This run: %s%s
+damage_last_wave = Damage last wave: %s
+pct_of_your_damage = %d%% of your damage
+team_pct = " (team: %d%%)"
+team_pct_2 = team: %d%%
+
+# Wave tab in stats
+[wave_breakdown_tab]
+wave = Wave %d
+run = Run
+nothing_this_run = Nothing this run.
+nothing_this_wave = Nothing this wave.
+mutations = Mutations
+stats_gained = Stats gained
+partial = (partial)
+
+# Run history
+[run_history]
+top_damage = "Top damage: "
+co_op_p = Co-op, %dP
+solo = Solo
+wave_retr = %d wave retries
+wave_retr_one = %d wave retry
+run_time = "Run time "
+kills = %s kills
+pct_of_team = %d%% of team
+pct_of_spent_split = %d%% of spent\nshop %s · level-up %s
+plain_wave = Plain wave
+run_history = Run History
+back = Back
+profile = Profile %d
+profile_run = Profile %d: %s runs
+profile_run_one = Profile %d: %s run
+profile_filtered = Profile %d: %s of %s runs
+lv = %s, Lv %d
+player_heading = P%d: %s
+weapons = Weapons
+items = Items
+none = None
+cursed = Cursed
+mechanized = \nMechanized
+zone = Zone %d
+danger = Danger %d
+endless_wave = Endless, wave %d
+won = Won
+quit_wave = Quit, wave %d
+lost_wave = Lost, wave %d
+all_runs_statistics = All runs: statistics
+delete_run = Delete run
+press_again = Press again
+hold_to_delete = Hold to delete
+not_kept = Not kept
+no_runs_yet = No runs yet.
+lost = Lost
+history_busy = History file busy: try again
+history_rebuilt = History unreadable: rebuilt from runs
+updating = Updating run history...
+adding_up = Adding up runs...
+run_busy = Run file busy: try again
+run_unreadable = Run unreadable: set aside
+run_gone = Run file gone
+damage_heading = Damage
+healed_heading = Healed
+materials_heading = Materials
+elite = Elite
+horde = Horde
+fog = Fog
+projectiles = Projectiles
+boss = Boss
+two_bosses = Two bosses
+all_runs = All runs
+all_characters = All characters
+all_dangers = All dangers
+solo_and_co_op = Solo and co-op
+co_op = Co-op
+no_runs_match = No runs match.
+solo_2 = Solo %s
+co_op_2 = Co-op %s
+best_danger_won = "Best danger won: "
+run_won = %s: %s runs, %s won (%s)
+run_won_one = %s: %s run, %s won (%s)
+lost_on = Lost on:
+fastest_win = Fastest win
+longest_run = Longest run
+most_damage = Most damage
+most_healing = Most healing
+most_kills = Most kills
+most_materials = Most materials
+highest_level = Highest level
+most_items_held = Most items held
+play_time = Play time
+kills_2 = Kills
+elites_bosses = Elites + bosses
+loot_aliens = Loot aliens
+wave_retries = Wave retries
+run_time_2 = Run time
+win_time = Win time
+wave_lost = Wave lost
+per_run = per run
+per_player = per player
+rerolls = Rerolls
+of_spent_shop_pct = of spent (shop %d%%, level-up %d%%)
+runs = Runs
+average_wave = Average wave
+best_wave = Best wave
+of_runs = %s of %s runs
+col_map = Map
+col_win_rate = Win rate
+col_avg_wave_lost = Avg wave lost
+col_character = Character
+col_weapon = Weapon
+col_item = Item
+col_wave = Wave
+col_share = Share
+maps = Maps
+characters = Characters
+top_weapons = Top weapons
+top_items = Top items
+records = Records
+totals = Totals
+averages = Averages
+endless = Endless
+lost_by_wave_map = Lost by wave: %s
+
+# Codex weapon filter
+[codex_class_filter]
+all_classes = All classes (%d)
+
+# Stats first sort
+[sort_stats_first]
+stats_first = Stats first
+
+# Co-op Shop stats, "short names" choice
+[coop_shop_stats]
+current_level = Level
+evolution = Evolution
+curse = Curse
+max_hp = Max HP
+hp_regeneration = HP Regen
+lifesteal = Life Steal
+percent_damage = Damage
+melee_damage = Melee
+ranged_damage = Ranged
+elemental_damage = Elemental
+attack_speed = Atk Speed
+crit_chance = Crit
+engineering = Engineering
+range = Range
+armor = Armor
+dodge = Dodge
+speed = Speed
+luck = Luck
+harvesting = Harvesting
+
+[settings_tab]
+qol_pack = QOL Pack
+on = On
+off = Off
+default = Default: %s
+same_key = \n\nSame key: %s.
+game_key = \n\nGame key: %s.
+action_up = Up
+action_down = Down
+action_left = Left
+action_right = Right
+action_confirm = Confirm
+action_back = Back
+action_lock = Lock
+action_reroll_info = Reroll/info
+action_ban = Ban
+this_row = this row
+select_a_row = Select a row for details.
+applies_at_once_reopen = Applies at once. Reopen screens to update.
+applies_next_screen = Applies on the next screen.
+defaults = Defaults
+reset_tab = Reset tab?
+reset_keys = Reset keys
+reset_keys_confirm = Reset keys?
+no_config_file_settings = No config file: settings won't save.
+not_saved_can_t = Not saved: can't write config file.
+preview_16_melee_damage = Preview: +16 Melee Damage (+723 DPS, +15%%)
+tab_tooltips = Tooltips
+tab_shop = Shop
+tab_counters = Counters
+tab_wave_ui = Wave UI
+tab_solo_co_op = Solo/Co-op
+tab_controls = Controls
+group_toggles = Toggles
+group_keyboard = Keyboard
+group_controller = Controller
+tab_cheats = Cheats
+tab_other = Other
+greyed_out_is_off = " Grayed out: %s is off (%s tab)."
+greyed_out_needs_or = " Grayed out: needs %s or %s."
+off_while_on = " Off while %s is on."
+off_while_both_on = " Off while %s and %s are on."
+tab_note = " (%s tab)"
+
+# Weapon select: higher tiers
+[select_tiers]
+line = Tier %s of %s
+
+[pad_triggers]
+# Controller trigger names on Go and Reroll.
+lt = LT
+rt = RT
+l2 = L2
+r2 = R2
+zl = ZL
+zr = ZR

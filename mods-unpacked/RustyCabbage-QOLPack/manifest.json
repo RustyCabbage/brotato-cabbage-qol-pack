@@ -1,0 +1,1237 @@
+{
+    "name": "QOLPack",
+    "namespace": "RustyCabbage",
+    "version_number": "0.3.1",
+    "description": "Quality-of-life fixes for Brotato, each with its own switch.",
+    "website_url": "",
+    "dependencies": [],
+    "extra": {
+        "godot": {
+            "authors": [
+                "RustyCabbage"
+            ],
+            "optional_dependencies": [],
+            "compatible_game_version": [
+                "1.2.0.5",
+                "1.2.0.6",
+                "1.2.0.8"
+            ],
+            "compatible_mod_loader_version": [
+                "6.3.0"
+            ],
+            "incompatibilities": [],
+            "load_before": [],
+            "tags": [
+                "QoL",
+                "UI"
+            ],
+            "config_schema": {
+                "$schema": "http://json-schema.org/draft-07/schema#",
+                "title": "QOL Pack",
+                "description": "Turn fixes on or off. Applies at once; reopen screens to update.",
+                "type": "object",
+                "properties": {
+                    "tooltips": {
+                        "type": "boolean",
+                        "x-tab": "Tooltips",
+                        "title": "Tooltips",
+                        "description": "Item, weapon, shop text. Off: all off.",
+                        "default": true
+                    },
+                    "details": {
+                        "type": "boolean",
+                        "x-parent": "tooltips",
+                        "title": "Detailed tooltips",
+                        "description": "DPS (weapons, turrets, items), turret pierce, accuracy, cooldown, explosion size, tree spawn rate, EHP, HP/s, bonus XP, Carbon Bow odds, stat splits, per-wave totals.",
+                        "default": true
+                    },
+                    "weapon_dps": {
+                        "type": "boolean",
+                        "x-parent": "details",
+                        "x-hidden": true,
+                        "title": "Weapon DPS",
+                        "description": "Weapon DPS: 1 target, incl. crits, projectiles, burn. xN: bounces.",
+                        "default": true
+                    },
+                    "structure_dps": {
+                        "type": "boolean",
+                        "x-parent": "details",
+                        "x-hidden": true,
+                        "title": "Turret DPS",
+                        "description": "Turret DPS (Wrench, Tyler, Builder...): 1 turret, 1 target, incl. burn.",
+                        "default": true
+                    },
+                    "structure_pierce": {
+                        "type": "boolean",
+                        "x-parent": "details",
+                        "x-hidden": true,
+                        "title": "Turret piercing",
+                        "description": "Turret pierce and bounce lines, incl. Sharp Bullet, Bandana, Ricochet.",
+                        "default": true
+                    },
+                    "item_dps": {
+                        "type": "boolean",
+                        "x-parent": "details",
+                        "x-hidden": true,
+                        "title": "Item DPS",
+                        "description": "Item DPS: Alien Eyes, Catling Gun (normal / near you). 1 target, incl. burn.",
+                        "default": true
+                    },
+                    "xp_bonus": {
+                        "type": "boolean",
+                        "x-parent": "details",
+                        "x-hidden": true,
+                        "title": "Bonus XP",
+                        "description": "XP Gain items: extra XP they gave this run.",
+                        "default": true
+                    },
+                    "carbon_bow_odds": {
+                        "type": "boolean",
+                        "x-parent": "details",
+                        "x-hidden": true,
+                        "title": "Carbon Bow arrow odds",
+                        "description": "Carbon Bow: chance of each arrow type.",
+                        "default": true
+                    },
+                    "candy_bag_stats": {
+                        "type": "boolean",
+                        "x-parent": "details",
+                        "x-hidden": true,
+                        "title": "Stats gained by stat",
+                        "description": "Candy Bag, Robot Arm, Magical Leaf: stats gained split by stat.",
+                        "default": true
+                    },
+                    "character_wave_stats": {
+                        "type": "boolean",
+                        "x-parent": "details",
+                        "x-hidden": true,
+                        "title": "Character per-wave totals",
+                        "description": "Loud, Creature, Captain and others: run total of each per-wave stat.",
+                        "default": true
+                    },
+                    "weapon_accuracy": {
+                        "type": "boolean",
+                        "x-parent": "details",
+                        "x-hidden": true,
+                        "title": "Weapon accuracy",
+                        "description": "Accuracy line on weapons below 100% (shotguns, flamethrowers).",
+                        "default": true
+                    },
+                    "weapon_attack_speed": {
+                        "type": "boolean",
+                        "x-parent": "details",
+                        "x-hidden": true,
+                        "title": "Real attack cooldown",
+                        "description": "Cooldown: real time per attack, incl. random rolls. Long reloads not averaged in.",
+                        "default": true
+                    },
+                    "cooldown_breakpoints": {
+                        "type": "boolean",
+                        "x-parent": "details",
+                        "title": "Attack speed breakpoint",
+                        "description": "Cooldown line: Attack Speed for next faster cooldown, e.g. (next at +7%).",
+                        "default": true
+                    },
+                    "aoe_size": {
+                        "type": "boolean",
+                        "x-parent": "details",
+                        "x-hidden": true,
+                        "title": "Area of effect size",
+                        "description": "Explosion and fire pool diameter, with your Explosion Size, e.g. (Ø354).",
+                        "default": true
+                    },
+                    "tree_spawn_rate": {
+                        "type": "boolean",
+                        "x-parent": "details",
+                        "x-hidden": true,
+                        "title": "Tree spawn rate",
+                        "description": "Tree items: trees/min added and current rate.",
+                        "default": true
+                    },
+                    "armor_ehp": {
+                        "type": "boolean",
+                        "x-parent": "details",
+                        "x-hidden": true,
+                        "title": "Effective HP",
+                        "description": "Armor and Dodge tooltips: effective HP, e.g. (EHP: 200). Item Armor and Dodge lines: EHP added, e.g. +1 Armor (+2.6 EHP).",
+                        "default": true
+                    },
+                    "regen_gain": {
+                        "type": "boolean",
+                        "x-parent": "details",
+                        "x-hidden": true,
+                        "title": "HP/s change",
+                        "description": "Item HP Regeneration lines: HP/s change, e.g. +3 HP Regeneration (+0.4 HP/s).",
+                        "default": true
+                    },
+                    "dps_gain": {
+                        "type": "boolean",
+                        "x-parent": "details",
+                        "x-hidden": true,
+                        "title": "DPS change",
+                        "description": "Items and level-ups: change to your total DPS.",
+                        "default": true
+                    },
+                    "dps_gain_parts": {
+                        "type": "string",
+                        "title": "DPS change",
+                        "description": "Items, level-ups: total DPS change (all weapons + turrets, 1 target). Total: DPS 142 → 159. Per line: +5% Damage (+3.1 DPS). All off: hidden.",
+                        "enum": [
+                            "total+per_line",
+                            "total",
+                            "per_line"
+                        ],
+                        "default": "total+per_line",
+                        "x-parent": "details",
+                        "x-switch": "dps_gain",
+                        "x-buttons": [
+                            "total",
+                            "per_line"
+                        ]
+                    },
+                    "dps_gain_units": {
+                        "type": "string",
+                        "x-parent": "details",
+                        "x-read-by": [
+                            "dps_gain"
+                        ],
+                        "title": "DPS change units",
+                        "description": "+3.1 DPS, +2% DPS or both.",
+                        "enum": [
+                            "both",
+                            "value",
+                            "percent"
+                        ],
+                        "default": "both"
+                    },
+                    "smart": {
+                        "type": "boolean",
+                        "x-parent": "tooltips",
+                        "title": "Smart tooltips",
+                        "description": "Gains scaled to character, synergies, clash warnings, useless stats gray.",
+                        "default": true
+                    },
+                    "character_stat_gains": {
+                        "type": "boolean",
+                        "x-parent": "smart",
+                        "x-hidden": true,
+                        "title": "Character stat gains",
+                        "description": "Stat lines show your character's real gain (Cyborg, Chunky and others), base in gray.",
+                        "default": true
+                    },
+                    "fossil_synergy": {
+                        "type": "boolean",
+                        "x-parent": "smart",
+                        "x-hidden": true,
+                        "title": "Fossil synergies",
+                        "description": "Fossils: what your other fossils gain from them. Unowned ones count themselves.",
+                        "default": true
+                    },
+                    "stat_synergy": {
+                        "type": "boolean",
+                        "x-parent": "smart",
+                        "x-hidden": true,
+                        "title": "Stat synergies",
+                        "description": "Extra gain from scaling items (Bloody Hand, Lucky Coin) on an indented line.",
+                        "default": true
+                    },
+                    "gray_useless_stats": {
+                        "type": "boolean",
+                        "x-parent": "smart",
+                        "x-hidden": true,
+                        "title": "Gray out useless stats",
+                        "description": "Grays stats your character can't use (Golem healing, Mage damage types). Orange: only other items use it.",
+                        "default": true
+                    },
+                    "no_healing_warning": {
+                        "type": "boolean",
+                        "x-parent": "smart",
+                        "x-hidden": true,
+                        "title": "Blocked healing shows 0",
+                        "description": "Healing stats show a gray 0 while healing is blocked (Golem, Torture item).",
+                        "default": true
+                    },
+                    "lost_lifesteal": {
+                        "type": "boolean",
+                        "x-parent": "smart",
+                        "x-hidden": true,
+                        "title": "Lost Life Steal",
+                        "description": "Weapon Life Steal cancelled by a negative Life Steal stat shows as 0% | base.",
+                        "default": true
+                    },
+                    "clash_warning": {
+                        "type": "boolean",
+                        "x-parent": "smart",
+                        "x-hidden": true,
+                        "title": "Clash warnings",
+                        "description": "Red line on items that undo each other (HP drain vs Tardigrade, Extra Stomach).",
+                        "default": true
+                    },
+                    "set_bonus_stats": {
+                        "type": "boolean",
+                        "x-parent": "smart",
+                        "x-hidden": true,
+                        "title": "Smart set bonuses",
+                        "description": "Set bonuses show your character's real gain, base in gray. Useless bonuses grayed out.",
+                        "default": true
+                    },
+                    "curse_indicator": {
+                        "type": "boolean",
+                        "x-parent": "tooltips",
+                        "title": "Curse indicator",
+                        "description": "Curse boost on cursed item icons, e.g. +68%.",
+                        "default": true
+                    },
+                    "meca_parts_count": {
+                        "type": "boolean",
+                        "x-parent": "tooltips",
+                        "title": "Mechanize tier",
+                        "description": "Current Mechanize tier (1-8, 8+ past 8) on mechanized weapon icons, in blue.",
+                        "default": true
+                    },
+                    "base_price": {
+                        "type": "boolean",
+                        "x-parent": "tooltips",
+                        "title": "Base price",
+                        "description": "Price before wave/price modifiers, under item type.",
+                        "default": true
+                    },
+                    "text_fit": {
+                        "type": "boolean",
+                        "x-parent": "tooltips",
+                        "title": "Fit long text",
+                        "description": "No scrolling: descriptions grow, solo shop overflow beside card, other text shrinks, long lists in two columns.",
+                        "default": true
+                    },
+                    "tooltip_fit": {
+                        "type": "boolean",
+                        "x-parent": "text_fit",
+                        "title": "Taller tooltips",
+                        "description": "Descriptions grow instead of scrolling. Solo shop: text that still overflows shows beside the card.",
+                        "default": true,
+                        "x-hidden": true
+                    },
+                    "character_select_fit": {
+                        "type": "boolean",
+                        "x-parent": "text_fit",
+                        "title": "Shrink text to fit",
+                        "description": "Shrinks text that would scroll (down to Smallest text), incl. too-wide character names.",
+                        "default": true,
+                        "x-hidden": true
+                    },
+                    "tooltip_columns": {
+                        "type": "boolean",
+                        "x-parent": "text_fit",
+                        "title": "Two-column tooltips",
+                        "description": "Tooltips with many short lines (Tumor) show them in two columns.",
+                        "default": true,
+                        "x-hidden": true
+                    },
+                    "text_fit_min_size": {
+                        "type": "string",
+                        "x-parent": "text_fit",
+                        "x-read-by": [
+                            "character_select_fit",
+                            "solo_shop_layout"
+                        ],
+                        "title": "Smallest text",
+                        "description": "Min shrink size. Solo shop tooltip widens first.",
+                        "enum": [
+                            "50%",
+                            "60%",
+                            "70%",
+                            "80%",
+                            "90%"
+                        ],
+                        "default": "70%",
+                        "x-preview": "text_scale"
+                    },
+                    "reroll_odds": {
+                        "type": "boolean",
+                        "x-tab": "Shop",
+                        "x-parent": "tooltips",
+                        "title": "Reroll rarity odds",
+                        "description": "Hover Reroll: next reroll's rarity odds.",
+                        "default": true
+                    },
+                    "income_payback": {
+                        "type": "boolean",
+                        "x-tab": "Shop",
+                        "x-parent": "tooltips",
+                        "title": "Income item payback",
+                        "description": "Harvesting items, Crown, Piggy Bank: earnings to last shop, payback wave.",
+                        "default": true
+                    },
+                    "meca_choices": {
+                        "type": "boolean",
+                        "x-tab": "Shop",
+                        "x-parent": "tooltips",
+                        "title": "Mechanize choices",
+                        "description": "Primal Dread: choices show Old → New, e.g. +3 (10 → 13). Hover: weapon preview.",
+                        "default": true
+                    },
+                    "meca_choice_stats": {
+                        "type": "boolean",
+                        "x-parent": "meca_choices",
+                        "title": "Mechanize choice stats",
+                        "description": "Primal Dread: Mechanize choices show before and after, e.g. +3 (10 → 13).",
+                        "default": true,
+                        "x-hidden": true
+                    },
+                    "meca_preview": {
+                        "type": "boolean",
+                        "x-parent": "meca_choices",
+                        "title": "Mechanize preview",
+                        "description": "Primal Dread: hover a Mechanize choice to see the weapon after it.",
+                        "default": true,
+                        "x-hidden": true
+                    },
+                    "combine_preview": {
+                        "type": "boolean",
+                        "x-tab": "Shop",
+                        "x-parent": "tooltips",
+                        "title": "Upgrade preview",
+                        "description": "Weapon pop-ups: Upgrades button, next tier per press. Hover Combine: result.",
+                        "default": true
+                    },
+                    "shop_xp": {
+                        "type": "boolean",
+                        "x-tab": "Shop",
+                        "x-parent": "tooltips",
+                        "title": "XP in shop",
+                        "description": "Shop stats: level progress, e.g. Level 7: 34 / 121 XP.",
+                        "default": true
+                    },
+                    "wave_reminders": {
+                        "type": "boolean",
+                        "x-tab": "Shop",
+                        "x-parent": "tooltips",
+                        "title": "Next wave reminders",
+                        "description": "Shop icons by materials: harder wave, Piggy Bank/Entrepreneur payout, low start HP, fog light, projectile waves.",
+                        "default": true
+                    },
+                    "harder_wave_warning": {
+                        "type": "boolean",
+                        "x-parent": "wave_reminders",
+                        "title": "Harder wave warning",
+                        "description": "Shop icon when Peacock, Celery Tea, Scarf, Bait or a steal makes the next wave harder. Hover for details.",
+                        "default": true,
+                        "x-hidden": true
+                    },
+                    "item_reminders": {
+                        "type": "boolean",
+                        "x-parent": "wave_reminders",
+                        "title": "Item reminders",
+                        "description": "Beside your materials in the shop: what Piggy Bank adds or Entrepreneur takes at wave start, and a low starting HP (1 HP from Weird Ghost, or any HP drain). Hover for details.",
+                        "default": true,
+                        "x-hidden": true
+                    },
+                    "fog_reminder": {
+                        "type": "boolean",
+                        "x-parent": "wave_reminders",
+                        "title": "Light radius",
+                        "description": "Fog waves (Caveman, Danger 6): next wave's light size (Ø, as explosions) by your materials; hover for details. Also on Caveman's card.",
+                        "default": true,
+                        "x-hidden": true
+                    },
+                    "projectile_reminder": {
+                        "type": "boolean",
+                        "x-parent": "wave_reminders",
+                        "title": "Projectile waves",
+                        "description": "Danger 6: icon by your materials before a wave of arena projectiles.",
+                        "default": true,
+                        "x-hidden": true
+                    },
+                    "wave_counters": {
+                        "type": "boolean",
+                        "x-tab": "Counters",
+                        "title": "Wave counters",
+                        "description": "Wave totals by source: HUD corners, end of wave. Fade near players.",
+                        "default": true
+                    },
+                    "wave_damage_counter": {
+                        "type": "boolean",
+                        "x-parent": "wave_counters",
+                        "title": "Damage",
+                        "description": "Damage by weapon/item. Shop tooltips: last wave share, run total, Pocket Factory.",
+                        "default": true
+                    },
+                    "wave_overkill": {
+                        "type": "boolean",
+                        "x-parent": "wave_damage_counter",
+                        "title": "Overkill",
+                        "description": "Damage past the kill.",
+                        "default": true,
+                        "x-hidden": true
+                    },
+                    "wave_overkill_mode": {
+                        "type": "string",
+                        "title": "Overkill",
+                        "description": "Damage past the kill, kept out of damage. Total: by totals, in shop. Per row: each row too.",
+                        "enum": [
+                            "total",
+                            "per_row"
+                        ],
+                        "default": "total",
+                        "x-parent": "wave_damage_counter",
+                        "x-switch": "wave_overkill"
+                    },
+                    "wave_heal_counter": {
+                        "type": "boolean",
+                        "x-parent": "wave_counters",
+                        "title": "Healing",
+                        "description": "Healing by source: regen, Life Steal, consumables, items (Cute Monkey).",
+                        "default": true
+                    },
+                    "lifesteal_sources": {
+                        "type": "boolean",
+                        "x-parent": "wave_heal_counter",
+                        "title": "Life Steal",
+                        "description": "Total: one row. Per Row: row per weapon/pet.",
+                        "x-choices": {
+                            "false": "Total",
+                            "true": "Per Row"
+                        },
+                        "default": true
+                    },
+                    "wave_material_counter": {
+                        "type": "boolean",
+                        "x-parent": "wave_counters",
+                        "title": "Materials",
+                        "description": "Materials by source: pickups, Harvesting, items (Metal Detector, Bag).",
+                        "default": true
+                    },
+                    "wave_material_counter_weapons": {
+                        "type": "string",
+                        "x-parent": "wave_material_counter",
+                        "x-read-by": [
+                            "wave_material_counter",
+                            "run_history"
+                        ],
+                        "title": "Weapons",
+                        "description": "Thief's Dagger, Drill IV. Total: one row. Per Row: row each.",
+                        "x-choices": {
+                            "one": "Total",
+                            "each": "Per Row"
+                        },
+                        "enum": [
+                            "one",
+                            "each"
+                        ],
+                        "default": "each"
+                    },
+                    "wave_damage_counter_text_size": {
+                        "type": "string",
+                        "x-parent": "wave_counters",
+                        "x-read-by": [
+                            "wave_damage_counter",
+                            "wave_heal_counter",
+                            "wave_material_counter",
+                            "wave_damage_bonus"
+                        ],
+                        "title": "Text size",
+                        "description": "Counter text size.",
+                        "x-preview": "counter_size",
+                        "enum": [
+                            "small",
+                            "medium",
+                            "large"
+                        ],
+                        "default": "medium"
+                    },
+                    "wave_counters_end_only": {
+                        "type": "boolean",
+                        "x-parent": "wave_counters",
+                        "title": "End of wave only",
+                        "description": "HUD panels hidden in wave, shown at end. Co-op: Wave page only.",
+                        "default": false
+                    },
+                    "wave_breakdown_tab": {
+                        "type": "boolean",
+                        "x-parent": "wave_counters",
+                        "title": "Wave tab in stats",
+                        "description": "Stats panel Wave/Run tabs: damage, healing, materials, mutations by source, stats gained.",
+                        "default": true
+                    },
+                    "mutation_tracker": {
+                        "type": "boolean",
+                        "x-parent": "wave_breakdown_tab",
+                        "title": "Mutation tracker",
+                        "description": "Wave tab: Tumor gains and source item, lost downsides, tier-ups.",
+                        "default": true,
+                        "x-hidden": true
+                    },
+                    "wave_stats_gained": {
+                        "type": "boolean",
+                        "x-parent": "wave_breakdown_tab",
+                        "title": "Stats gained",
+                        "description": "Wave and Run tabs: stats gained (Dwarf Engineering).",
+                        "default": true,
+                        "x-hidden": true
+                    },
+                    "wave_ui": {
+                        "type": "boolean",
+                        "x-tab": "Wave UI",
+                        "title": "Wave UI",
+                        "description": "In-wave bars, numbers, marks, outlines. Off: all off.",
+                        "default": true
+                    },
+                    "progress_bars": {
+                        "type": "boolean",
+                        "x-parent": "wave_ui",
+                        "title": "Reload and bonus bars",
+                        "description": "Bars and counts in the wave.",
+                        "default": true
+                    },
+                    "stomach_progress": {
+                        "type": "boolean",
+                        "x-parent": "progress_bars",
+                        "title": "Extra Stomach bar",
+                        "description": "Orange: this wave's Extra Stomach Max HP. White border at +8 cap.",
+                        "default": true
+                    },
+                    "bonus_progress": {
+                        "type": "boolean",
+                        "x-parent": "progress_bars",
+                        "title": "Kill bonus bars",
+                        "description": "Ethereal weapons, Crowbar: next kill bonus.",
+                        "default": true
+                    },
+                    "poacher_zone_count": {
+                        "type": "boolean",
+                        "x-parent": "progress_bars",
+                        "title": "Poacher circle kills",
+                        "description": "Kills toward the next Poacher bonus, e.g. 7/15, in the circle.",
+                        "default": true,
+                        "x-hidden": true
+                    },
+                    "poacher_zone_count_parts": {
+                        "type": "string",
+                        "title": "Poacher circle kills",
+                        "description": "Kills to next Poacher bonus. Ring: edge fills. Grow: circle grows. Number: 7/15. Any mix; all off: hidden.",
+                        "enum": [
+                            "ring+number",
+                            "ring",
+                            "grow",
+                            "grow+number",
+                            "number",
+                            "ring+grow",
+                            "ring+grow+number"
+                        ],
+                        "default": "ring+number",
+                        "x-parent": "progress_bars",
+                        "x-switch": "poacher_zone_count",
+                        "x-buttons": [
+                            "ring",
+                            "grow",
+                            "number"
+                        ]
+                    },
+                    "reload_indicator": {
+                        "type": "boolean",
+                        "x-parent": "progress_bars",
+                        "title": "Reload indicator",
+                        "description": "Shots left and reload time, e.g. Revolver.",
+                        "default": true
+                    },
+                    "step_progress": {
+                        "type": "boolean",
+                        "x-parent": "progress_bars",
+                        "title": "Step bonus bars",
+                        "description": "Hiker, Hiking Pole: next step bonus.",
+                        "default": true
+                    },
+                    "garden_progress": {
+                        "type": "boolean",
+                        "x-parent": "progress_bars",
+                        "title": "Garden fruit bar",
+                        "description": "Garden, Planter: next fruit.",
+                        "default": true
+                    },
+                    "pet_marker": {
+                        "type": "boolean",
+                        "x-parent": "wave_ui",
+                        "title": "Pet and turret marker",
+                        "description": "Marks pets and turrets.",
+                        "default": false,
+                        "x-hidden": true
+                    },
+                    "pet_marker_style": {
+                        "type": "string",
+                        "title": "Pet and turret marker",
+                        "description": "Pets, turrets, Planters. Cyan solo, player color co-op, Planters in Pruner rarity. Outline overrides Accessibility.",
+                        "enum": [
+                            "outline",
+                            "arrow",
+                            "ring"
+                        ],
+                        "default": "outline",
+                        "x-parent": "wave_ui",
+                        "x-switch": "pet_marker"
+                    },
+                    "evolution_outline": {
+                        "type": "boolean",
+                        "x-parent": "wave_ui",
+                        "title": "Evolution outline",
+                        "description": "Primal Dread: blue Mechanize, green Mutant. 2nd ring: other fruit blocked. Not Mad Scientist.",
+                        "default": true
+                    },
+                    "fruit_over_planter": {
+                        "type": "boolean",
+                        "x-parent": "wave_ui",
+                        "title": "Fruit above Planters",
+                        "description": "Fruit and crates under a Planter stay visible.",
+                        "default": true
+                    },
+                    "cursed_in_wave": {
+                        "type": "boolean",
+                        "x-parent": "wave_ui",
+                        "title": "Cursed weapon outline",
+                        "description": "Purple outline on cursed weapons in waves.",
+                        "default": true
+                    },
+                    "life_xp_numbers": {
+                        "type": "boolean",
+                        "x-parent": "wave_ui",
+                        "title": "Life and XP numbers",
+                        "description": "Life bar: HP/s, e.g. 23 / 30 (+0.4/s), temp Damage/Attack Speed, e.g. +35%. XP bar: 34 / 121 (28%).",
+                        "default": true
+                    },
+                    "hp_regen_display": {
+                        "type": "boolean",
+                        "x-parent": "life_xp_numbers",
+                        "title": "HP/s",
+                        "description": "Life bar shows HP/s while below full HP, e.g. 23 / 30 (+0.4/s).",
+                        "default": true,
+                        "x-hidden": true
+                    },
+                    "wave_xp": {
+                        "type": "boolean",
+                        "x-parent": "life_xp_numbers",
+                        "title": "XP in waves",
+                        "description": "XP bar shows XP held and needed, e.g. 34 / 121 (28%).",
+                        "default": true,
+                        "x-hidden": true
+                    },
+                    "wave_damage_bonus": {
+                        "type": "boolean",
+                        "x-parent": "life_xp_numbers",
+                        "title": "Wave damage and attack speed",
+                        "description": "Beside life bar: temporary % Damage and Attack Speed this wave (Masochist, Wisdom, Crystal), e.g. +35%.",
+                        "default": true,
+                        "x-hidden": true
+                    },
+                    "coop": {
+                        "type": "boolean",
+                        "x-tab": "Solo/Co-op",
+                        "title": "Solo/Co-op",
+                        "description": "Co-op style solo shop/level-up, co-op stats, item order, menu fixes, pick toggle, Back per player. Off: all off.",
+                        "default": true
+                    },
+                    "solo_shop_layout": {
+                        "type": "boolean",
+                        "x-applies": "next screen",
+                        "x-parent": "coop",
+                        "title": "Co-op style shop",
+                        "description": "Solo shop: offers as rows over weapons/items, full text of selection in Details panel.",
+                        "default": false
+                    },
+                    "solo_wave_layout": {
+                        "type": "boolean",
+                        "x-applies": "next screen",
+                        "x-parent": "coop",
+                        "title": "Co-op style level-up",
+                        "description": "Solo level-up: cards stacked, counters left, stats + Inventory panel (Wave/Run tabs if on).",
+                        "default": false
+                    },
+                    "coop_levelup_stats": {
+                        "type": "boolean",
+                        "x-parent": "coop",
+                        "title": "Level-up stats",
+                        "description": "Co-op level-up shows each player's stats + change.",
+                        "default": true
+                    },
+                    "coop_shop_stats": {
+                        "type": "boolean",
+                        "x-applies": "next screen",
+                        "x-parent": "coop",
+                        "title": "Shop stats",
+                        "description": "2-3 players: each shop shows its player's stats.",
+                        "default": false,
+                        "x-hidden": true
+                    },
+                    "coop_shop_stats_style": {
+                        "type": "string",
+                        "x-applies": "next screen",
+                        "x-parent": "coop",
+                        "x-switch": "coop_shop_stats",
+                        "title": "Shop stats",
+                        "description": "2-3 players: each shop shows its player's stats. Icons (always with 3): select a stat for its name.",
+                        "enum": [
+                            "icons",
+                            "short_names"
+                        ],
+                        "default": "icons"
+                    },
+                    "coop_menu_fixes": {
+                        "type": "boolean",
+                        "x-parent": "coop",
+                        "title": "Co-op menu fixes",
+                        "description": "Show-character key (F, gamepad Y) works with starting items. Long item box text scrolls (keyboard). Continue screen shows all weapons. Level-up cards fit with Reroll. Weapon pop-up: Mechanize after Combine.",
+                        "default": true
+                    },
+                    "select_set_bonuses": {
+                        "type": "boolean",
+                        "x-tab": "Tooltips",
+                        "x-applies": "next screen",
+                        "title": "Set bonuses at weapon select",
+                        "description": "Set bonuses beside the starting weapon, for 1 to 3 players.",
+                        "default": true
+                    },
+                    "select_tiers": {
+                        "type": "boolean",
+                        "x-tab": "Tooltips",
+                        "x-applies": "next screen",
+                        "title": "Tiers at weapon select",
+                        "description": "Starting weapon: shoulder buttons or the Upgrades key show higher tiers.",
+                        "default": true
+                    },
+                    "select_character": {
+                        "type": "boolean",
+                        "x-tab": "Solo/Co-op",
+                        "x-applies": "next screen",
+                        "title": "Character at weapon select",
+                        "description": "1 and 2 player co-op: your character shows beside your weapon.",
+                        "default": true
+                    },
+                    "select_beaten_mark": {
+                        "type": "boolean",
+                        "x-tab": "Solo/Co-op",
+                        "x-applies": "next screen",
+                        "title": "Beaten mark at weapon select",
+                        "description": "Solo: name in the color of the Danger beaten on this map; bolder border for Nightmare.",
+                        "default": true
+                    },
+                    "select_unpick": {
+                        "type": "boolean",
+                        "x-tab": "Solo/Co-op",
+                        "title": "Right-click to unpick",
+                        "description": "Starting weapon: right-click takes a pick back.",
+                        "default": true
+                    },
+                    "coop_character_peek": {
+                        "type": "boolean",
+                        "x-parent": "coop_menu_fixes",
+                        "title": "Show character",
+                        "description": "Weapon select: show-character key (F, gamepad Y) works for characters with a starting item.",
+                        "default": true,
+                        "x-hidden": true
+                    },
+                    "coop_description_scroll": {
+                        "type": "boolean",
+                        "x-parent": "coop_menu_fixes",
+                        "title": "Description scroll",
+                        "description": "Keyboard player: long item box descriptions scroll, with arrows, instead of pushing the buttons off.",
+                        "default": true,
+                        "x-hidden": true
+                    },
+                    "coop_resume_fit": {
+                        "type": "boolean",
+                        "x-parent": "coop_menu_fixes",
+                        "title": "Continue screen weapons",
+                        "description": "Continue screen: weapons use two rows and more columns, so they show without scrolling.",
+                        "default": true,
+                        "x-hidden": true
+                    },
+                    "coop_levelup_fit": {
+                        "type": "boolean",
+                        "x-parent": "coop_menu_fixes",
+                        "title": "Level-up cards fit",
+                        "description": "Level-up cards tighter and the same height, text smaller if needed, so Reroll stays on screen.",
+                        "default": true,
+                        "x-hidden": true
+                    },
+                    "coop_popup_order": {
+                        "type": "boolean",
+                        "x-parent": "coop_menu_fixes",
+                        "title": "Weapon menu order",
+                        "description": "Weapon pop-up buttons in the solo order: Mechanize right after Combine.",
+                        "default": true,
+                        "x-hidden": true
+                    },
+                    "coop_select_lock_back": {
+                        "type": "boolean",
+                        "x-parent": "coop",
+                        "x-hidden": true,
+                        "title": "Co-op pick toggle and Back",
+                        "description": "Character select: pick again to unpick. Back per player.",
+                        "default": true
+                    },
+                    "inventory_sort": {
+                        "type": "boolean",
+                        "x-parent": "coop",
+                        "title": "Co-op item sort order",
+                        "description": "Co-op shop items in the order below instead of by tier. Solo already has a sort menu.",
+                        "default": true,
+                        "x-hidden": true
+                    },
+                    "inventory_sort_order": {
+                        "type": "string",
+                        "title": "Co-op item order",
+                        "description": "Co-op shop items. Rarity: highest first. Name: A-Z. Newest: latest first. Stats: tracked stats first.",
+                        "enum": [
+                            "rarity",
+                            "name",
+                            "newest",
+                            "stats"
+                        ],
+                        "default": "rarity",
+                        "x-parent": "coop",
+                        "x-switch": "inventory_sort"
+                    },
+                    "reroll_press": {
+                        "type": "boolean",
+                        "x-tab": "Controls",
+                        "x-group": "toggles",
+                        "title": "Reroll on press",
+                        "description": "No hold needed, even with game's hold option on.",
+                        "default": false
+                    },
+                    "reroll_focus": {
+                        "type": "boolean",
+                        "x-tab": "Controls",
+                        "x-group": "toggles",
+                        "title": "Reroll focus",
+                        "description": "Reroll: focus to offer 1 (stays on Reroll if there). Shop empty: focus free Reroll, not Go; Down goes to weapons.",
+                        "default": true
+                    },
+                    "dismantle_hold": {
+                        "type": "boolean",
+                        "x-tab": "Controls",
+                        "x-group": "toggles",
+                        "title": "Hold to dismantle",
+                        "description": "Dismantle needs a hold, like Recycle (game's hold option on).",
+                        "default": true
+                    },
+                    "controls": {
+                        "type": "boolean",
+                        "x-tab": "Controls",
+                        "x-group": "keyboard",
+                        "title": "Page keys",
+                        "description": "Keys switch stats pages/tabs: shop, end of wave, end of run.",
+                        "default": true
+                    },
+                    "coop_shop_hotkeys": {
+                        "type": "boolean",
+                        "title": "Page hotkeys",
+                        "description": "Page keys switch co-op shop, end-of-wave and end-of-run pages; solo stats tabs on the 3rd to 6th key.",
+                        "default": true,
+                        "x-parent": "controls",
+                        "x-hidden": true
+                    },
+                    "controls_page_bind": {
+                        "type": "string",
+                        "title": "Keys",
+                        "description": "Pages: cards/shop, Inventory, Stats, Secondary, Wave, Run. Solo tabs: 3rd to 6th key.",
+                        "default": "1,2,3,4,5,6",
+                        "x-parent": "controls",
+                        "x-keys": true,
+                        "x-screen": [
+                            "shop",
+                            "levelup"
+                        ]
+                    },
+                    "wave_pick_keys": {
+                        "type": "boolean",
+                        "x-tab": "Controls",
+                        "x-group": "keyboard",
+                        "title": "Level-up keys",
+                        "description": "End of wave: keys pick cards and reroll (co-op too). Item box: Take, Recycle, Mechanize choice.",
+                        "default": true
+                    },
+                    "wave_pick_cards": {
+                        "type": "string",
+                        "title": "Cards",
+                        "description": "Off. On: 1st press focuses, 2nd picks. Quick: 1 press. Item box: Take, Recycle, Mechanize choices.",
+                        "enum": [
+                            "off",
+                            "on",
+                            "quick"
+                        ],
+                        "default": "on",
+                        "x-parent": "wave_pick_keys"
+                    },
+                    "wave_pick_cards_bind": {
+                        "type": "string",
+                        "title": "Card keys",
+                        "description": "Cards 1-4. Item box: Take, Recycle, left and right Mechanize choice.",
+                        "default": "Z,X,C,V",
+                        "x-parent": "wave_pick_keys",
+                        "x-keys": true,
+                        "x-screen": "levelup"
+                    },
+                    "wave_pick_reroll": {
+                        "type": "string",
+                        "title": "Reroll",
+                        "description": "Off. On: 1st press focuses Reroll, 2nd rerolls. Quick: 1 press. Solo: game's F rerolls at once.",
+                        "enum": [
+                            "off",
+                            "on",
+                            "quick"
+                        ],
+                        "default": "on",
+                        "x-parent": "wave_pick_keys"
+                    },
+                    "wave_pick_reroll_bind": {
+                        "type": "string",
+                        "title": "Level-up reroll key",
+                        "description": "Level-up Reroll.",
+                        "default": "F",
+                        "x-parent": "wave_pick_keys",
+                        "x-keys": true,
+                        "x-screen": "levelup",
+                        "x-game-key": "ui_info"
+                    },
+                    "shop_pick_keys": {
+                        "type": "boolean",
+                        "x-tab": "Controls",
+                        "x-group": "keyboard",
+                        "title": "Shop keys",
+                        "description": "Shop: keys buy offers, reroll and press Go.",
+                        "default": true
+                    },
+                    "shop_pick_offers": {
+                        "type": "string",
+                        "title": "Offers",
+                        "description": "Off. On: 1st press focuses, 2nd buys (Mechanize: picks focused choice first). Quick: 1 press.",
+                        "enum": [
+                            "off",
+                            "on",
+                            "quick"
+                        ],
+                        "default": "on",
+                        "x-parent": "shop_pick_keys"
+                    },
+                    "shop_pick_offers_bind": {
+                        "type": "string",
+                        "title": "Offer keys",
+                        "description": "Offers 1-4.",
+                        "default": "Z,X,C,V",
+                        "x-parent": "shop_pick_keys",
+                        "x-keys": true,
+                        "x-screen": "shop"
+                    },
+                    "shop_pick_reroll": {
+                        "type": "string",
+                        "title": "Reroll",
+                        "description": "Solo. Off. On: 1st press focuses Reroll, 2nd rerolls. Quick: 1 press. Game's F rerolls at once.",
+                        "enum": [
+                            "off",
+                            "on",
+                            "quick"
+                        ],
+                        "default": "quick",
+                        "x-parent": "shop_pick_keys"
+                    },
+                    "shop_pick_reroll_bind": {
+                        "type": "string",
+                        "title": "Shop reroll key",
+                        "description": "Solo shop Reroll. Game's F still rerolls.",
+                        "default": "F",
+                        "x-parent": "shop_pick_keys",
+                        "x-keys": true,
+                        "x-screen": "soloshop",
+                        "x-game-key": "ui_info"
+                    },
+                    "shop_pick_go": {
+                        "type": "string",
+                        "title": "Go",
+                        "description": "Off. On: 1st press focuses Go, 2nd starts (co-op: ready). Quick: 1 press.",
+                        "enum": [
+                            "off",
+                            "on",
+                            "quick"
+                        ],
+                        "default": "on",
+                        "x-parent": "shop_pick_keys"
+                    },
+                    "shop_pick_go_bind": {
+                        "type": "string",
+                        "title": "Go key",
+                        "description": "Shop Go. Both Shift keys are one key in the game.",
+                        "default": "Shift",
+                        "x-parent": "shop_pick_keys",
+                        "x-keys": true,
+                        "x-screen": "shop"
+                    },
+                    "weapon_menu_keys": {
+                        "type": "boolean",
+                        "x-tab": "Controls",
+                        "x-group": "keyboard",
+                        "title": "Weapon menu keys",
+                        "description": "Weapon menu: keys press Upgrades, Combine, Mechanize, Recycle. Cancel: Escape.",
+                        "default": true
+                    },
+                    "weapon_menu_pick": {
+                        "type": "string",
+                        "title": "Weapon menu",
+                        "description": "Off. On: 1st press focuses, 2nd presses. Quick: 1 press. Mechanize choices: 3rd and 4th key.",
+                        "enum": [
+                            "off",
+                            "on",
+                            "quick"
+                        ],
+                        "default": "on",
+                        "x-parent": "weapon_menu_keys"
+                    },
+                    "weapon_menu_pick_bind": {
+                        "type": "string",
+                        "title": "Weapon menu keys",
+                        "description": "Upgrades, Combine, Mechanize, Recycle.",
+                        "default": "Z,X,C,V",
+                        "x-parent": "weapon_menu_keys",
+                        "x-keys": true,
+                        "x-screen": "weaponmenu"
+                    },
+                    "coop_reroll_f": {
+                        "type": "boolean",
+                        "x-tab": "Controls",
+                        "x-group": "keyboard",
+                        "title": "Co-op shop keys",
+                        "description": "Co-op shop, keyboard player: reroll key rerolls (as solo F), tooltip key hides the tooltip.",
+                        "default": true
+                    },
+                    "coop_reroll_f_bind": {
+                        "type": "string",
+                        "title": "Reroll key",
+                        "description": "Co-op shop Reroll.",
+                        "default": "F",
+                        "x-parent": "coop_reroll_f",
+                        "x-keys": true,
+                        "x-screen": "coopshop",
+                        "x-game-key": "ui_info"
+                    },
+                    "coop_reroll_f_tooltip_bind": {
+                        "type": "string",
+                        "title": "Tooltip key",
+                        "description": "Hides or shows the item tooltip (game's F).",
+                        "default": "G",
+                        "x-parent": "coop_reroll_f",
+                        "x-keys": true,
+                        "x-screen": "coopshop"
+                    },
+                    "random_pick_key": {
+                        "type": "boolean",
+                        "x-tab": "Controls",
+                        "x-group": "keyboard",
+                        "x-applies": "next screen",
+                        "title": "Random character key",
+                        "description": "Character select: key picks Random (co-op: keyboard player).",
+                        "default": true
+                    },
+                    "random_pick_key_bind": {
+                        "type": "string",
+                        "title": "Key",
+                        "description": "Picks Random.",
+                        "default": "R",
+                        "x-parent": "random_pick_key",
+                        "x-keys": true,
+                        "x-screen": "charselect"
+                    },
+                    "pad_triggers": {
+                        "type": "boolean",
+                        "x-tab": "Controls",
+                        "x-group": "controller",
+                        "title": "Controller triggers",
+                        "description": "Shop: LT is Go, RT rerolls. Level-up: RT rerolls. LB/RB still turn pages.",
+                        "default": true
+                    },
+                    "pad_triggers_go": {
+                        "type": "string",
+                        "title": "LT: Go",
+                        "description": "Off. On: 1st pull focuses Go, 2nd starts (co-op: ready). Quick: 1 pull.",
+                        "enum": [
+                            "off",
+                            "on",
+                            "quick"
+                        ],
+                        "default": "on",
+                        "x-parent": "pad_triggers"
+                    },
+                    "pad_triggers_reroll": {
+                        "type": "string",
+                        "title": "RT: reroll",
+                        "description": "Off. On: 1st pull focuses Reroll, 2nd rerolls. Quick: 1 pull.",
+                        "enum": [
+                            "off",
+                            "on",
+                            "quick"
+                        ],
+                        "default": "quick",
+                        "x-parent": "pad_triggers"
+                    },
+                    "run_history": {
+                        "type": "boolean",
+                        "x-tab": "Other",
+                        "title": "Run history",
+                        "description": "Saves finished runs. Title menu: Run History.",
+                        "default": true
+                    },
+                    "codex_class_filter": {
+                        "type": "boolean",
+                        "x-tab": "Other",
+                        "title": "Codex weapon filter",
+                        "description": "Codex weapons: class filter, every class a weapon has.",
+                        "default": true
+                    },
+                    "profile_lock_fix": {
+                        "type": "boolean",
+                        "x-tab": "Other",
+                        "title": "Profile lock fix",
+                        "description": "Co-op: no leftover padlock on unlocked items after a profile switch.",
+                        "x-applies": "next screen",
+                        "default": true
+                    },
+                    "sort_stats_first": {
+                        "type": "boolean",
+                        "x-tab": "Solo/Co-op",
+                        "title": "Stats first sort",
+                        "description": "Solo sort: items with tracked stats (damage, materials...) first.",
+                        "default": true
+                    },
+                    "number_suffix": {
+                        "type": "boolean",
+                        "x-tab": "Other",
+                        "title": "Short large numbers",
+                        "description": "Materials, prices and the pack's figures from 10,000: 12.3K, 1.23M, 2.5B.",
+                        "default": true
+                    },
+                    "text_fixes": {
+                        "type": "boolean",
+                        "x-tab": "Other",
+                        "title": "Text fixes",
+                        "description": "Records: \"None yet\", not NOT_SET. Co-op hints: Hold, not Press, when held.",
+                        "default": true
+                    },
+                    "records_none_yet": {
+                        "type": "boolean",
+                        "title": "Records: None yet",
+                        "description": "Character select: \"None yet\" instead of NOT_SET for a character with no win.",
+                        "default": true,
+                        "x-parent": "text_fixes",
+                        "x-hidden": true
+                    },
+                    "hold_hints": {
+                        "type": "boolean",
+                        "x-parent": "text_fixes",
+                        "title": "Hold in hints",
+                        "description": "Co-op shop hints say Hold instead of Press while the game's hold option is on: Ban, and Dismantle with Hold to dismantle on.",
+                        "default": true,
+                        "x-hidden": true
+                    }
+                }
+            },
+            "description_rich": ""
+        }
+    }
+}
