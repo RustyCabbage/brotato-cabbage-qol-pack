@@ -1,4 +1,4 @@
-# Cabbage QOL Pack
+# Cabbbage QOL Pack
 
 The source of a Brotato mod on the Steam Workshop: [item 3850693608](https://steamcommunity.com/sharedfiles/filedetails/?id=3850693608).
 
